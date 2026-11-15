@@ -38,7 +38,32 @@ i `output/test_szkolny_wariant_G.pdf`, a do nich `output/klucz_odpowiedzi_warian
 | --- | --- | --- |
 | R1 | `test_rejonowy_wariant_R1.pdf`, `klucz_odpowiedzi_rejonowy_wariant_R1.pdf` | pierwszy arkusz etapu rejonowego (działy I–XXI, do powstania styczniowego); 17 zadań, 100 p., 60 minut; **wszystkie zadania przeniesione wprost z oficjalnych arkuszy rejonowych kuratorium bydgoskiego** 2022/2023 (7), 2023/2024 (7) i 2024/2025 (3) — decyzja zamawiającego z 2026-11-10; klucz zgodny z oficjalnymi kluczami; ilustracje i mapy wycięte z PDF-ów źródłowych (`assets/rejonowy_R1_*.jpg`); kolejności odpowiedzi nie tasowano, więc `tools/sprawdz_losowosc_klucza.py` zgłasza uwagi do zadań VII, XIV i XVII — świadomie pozostawione |
 | R1 (interaktywny) | `test_rejonowy_wariant_R1_interaktywny.html` | interaktywna wersja arkusza R1 — te same 17 zadań i punktacja co w PDF (46 powszechna / 54 Polska), ten sam silnik co R2: jedna samodzielna strona HTML z automatycznym wynikiem; zadania XIII i XVI jako pola wielokrotnego wyboru (po dwie odpowiedzi) |
-| R2 (interaktywny) | `test_rejonowy_wariant_R2_interaktywny.html` | pierwszy test **interaktywny**: jedna samodzielna strona HTML (CSS, JS i ilustracje osadzone w pliku, działa offline), uczeń zaznacza pola wyboru / prawda-fałsz / listy rozwijane, a po wypełnieniu wszystkich pól przycisk „Sprawdź wynik” pokazuje łączny wynik, wynik każdego zadania i poprawne odpowiedzi; 18 zadań, 100 p. (47 powszechna / 53 Polska), zegar 60 minut; zadania ze **wszystkich pięciu** arkuszy rejonowych 2018/2019–2024/2025, bez powtórek z R1; zadania otwarte ze starszych arkuszy mają formę wyboru z listy; na życzenie zamawiającego dostawą jest tu HTML, nie PDF (klucz jest wbudowany w stronę) |
+| R2 (interaktywny) | `test_rejonowy_wariant_R2_interaktywny.html` | pierwszy test **interaktywny**: jedna samodzielna strona HTML (CSS, JS i ilustracje osadzone w pliku, działa offline), wygląd jak na platformie iTesty (patrz niżej), uczeń zaznacza pola wyboru / listy rozwijane, a przycisk „Zakończ konkurs” pokazuje łączny wynik, wynik każdego zadania i poprawne odpowiedzi; 18 zadań, 100 p. (47 powszechna / 53 Polska), zegar 60 minut; zadania ze **wszystkich pięciu** arkuszy rejonowych 2018/2019–2024/2025, bez powtórek z R1; zadania otwarte ze starszych arkuszy mają formę wyboru z listy; na życzenie zamawiającego dostawą jest tu HTML, nie PDF (klucz jest wbudowany w stronę) |
+
+**Wygląd testów interaktywnych** (decyzja zamawiającego, 2026-11-15) odwzorowuje platformę iTesty
+(`bydgoszcz.itesty.edu.pl`), na której uczniowie piszą konkurs: fioletowy nagłówek, panel boczny z numerami
+zadań (podświetlenie po uzupełnieniu, „oznacz pytanie”), pasek „Konkurs / Wariant / Pozostały czas”,
+zadania „Zadanie #n” z odznaką punktów, podpytania w blokach z fioletową krawędzią, prawda/fałsz jako lista
+rozwijana „Wybierz odpowiedź...”, luki w tekście numerowane `1………` z osobnym pytaniem wyboru dla każdej luki,
+po 5 zadań na stronę i przycisk „Zakończ konkurs” z oknem potwierdzenia. Zegar rusza po otwarciu strony,
+a po 60 minutach test kończy się sam; zakończyć można też z pustymi polami (liczą się jako 0 p.). Po zakończeniu
+pokazuje się strona wyników jak w iTesty: „Home / Wyniki / Podejście n.”, „Wyniki Konkursów …”, pasek „Podejście /
+Pytań w teście” i tabela „Treść pytania / Wynik (%) / Wynik (pkt.)” z wierszem „Ocena punktowa” (numer podejścia
+liczony w pamięci przeglądarki). iTesty nie pokazuje poprawnych odpowiedzi — tu, jako test treningowy, są dostępne
+przyciskiem „Przejrzyj odpowiedzi” (zielone/czerwone zaznaczenia i komentarze ze źródłami). Strony nie
+składa się ręcznie — dane wariantu (`META`, `IMG`, `TASKS`) wstawia do szablonu
+`tools/szablon_testu_interaktywnego.html` skrypt `tools/zbuduj_test_interaktywny.py`:
+
+```bash
+python3 tools/zbuduj_test_interaktywny.py dane_R3.js --out output/test_rejonowy_wariant_R3_interaktywny.html
+python3 tools/zbuduj_test_interaktywny.py output/test_rejonowy_wariant_R2_interaktywny.html   # przebudowa po zmianie szablonu
+```
+
+Wzorem formatu danych jest `tools/przyklad_testu_interaktywnego.js` — oryginalny arkusz etapu rejonowego
+2025/2026 (17 zadań, 100 p., 49 powszechna / 51 Polska, 60 minut), ten sam, który uczniowie rozwiązywali na iTesty;
+treść i kolejność odpowiedzi bez zmian, odpowiedzi z oficjalnego klucza (`referencje/arkusze/2025-2026-rejonowy-historia-k.pdf`),
+ilustracje wyjęte z PDF-u arkusza do `assets/rejonowy_2526_*.jpg`. Zbudowany z niego plik to
+`output/test_przykladowy_interaktywny.html`.
 
 Warianty rejonowe mają nazwy `test_rejonowy_wariant_R<n>` / `klucz_odpowiedzi_rejonowy_wariant_R<n>`,
 żeby `tools/baza_pytan.py` (czyta tylko `test_szkolny_wariant_*`) nie mieszał ich z bazą etapu szkolnego.
@@ -147,6 +172,7 @@ na mapie zgadza się z kluczem. Pełna lista kontrolna jest w specyfikacji, w se
 | `tools/generuj_tabele_daty.py` | chronologiczne zestawienie dat i wydarzeń (`--do-nauki` dla wersji uczniowskiej) |
 | `tools/zbuduj_mape.py` | składanie mapy zadania z bazowej mapy Europy |
 | `tools/sprawdz_losowosc_klucza.py` | wykrywanie przewidywalnych kluczy odpowiedzi |
+| `tools/zbuduj_test_interaktywny.py` | składanie testu interaktywnego (jedna strona HTML w stylu iTesty) z szablonu `tools/szablon_testu_interaktywnego.html` i danych wariantu |
 | `tools/analizuj_arkusze.py` | zestawienie etapu, liczby zadań, punktacji i czasu pracy arkuszy archiwalnych |
 | `tools/extract_pdf_text.swift` | wyciąganie warstwy tekstowej z PDF-ów do przeszukiwania |
 | `tools/pdf_to_png.swift` | render stron PDF do PNG, do przeglądu składu |

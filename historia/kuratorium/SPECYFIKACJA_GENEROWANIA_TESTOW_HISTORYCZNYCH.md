@@ -1046,6 +1046,24 @@ etapu szkolnego nadal powstają według dotychczasowych reguł. Zasady dla waria
   interaktywny powstaje przez podmianę tej tablicy. Wariant R2 zużył: 2018/2019 — IV, VII, IX, XIV;
   2019/2020 — II, V, VII, XVII; 2022/2023 — V, VIII, XII, XV, XVIII, XIX; 2023/2024 — III, XII, XIX;
   2024/2025 — XIV. Zadania otwarte (2018/2019, 2019/2020) zamieniono na wybór z listy.
+- Wygląd testów interaktywnych (decyzja zamawiającego, 2026-11-15) ma odwzorowywać platformę iTesty,
+  na której odbywa się konkurs (wzorzec: zapis strony egzaminu `bydgoszcz.itesty.edu.pl`). Wszystkie
+  testy interaktywne składa `tools/zbuduj_test_interaktywny.py` z szablonu
+  `tools/szablon_testu_interaktywnego.html`; dane wariantu to blok JS ze stałymi `META` (wariant, konkurs,
+  etap, zakres, `czas_min`, opis), `IMG` (data URI albo ścieżka względem `historia/kuratorium/`, osadzana
+  przez skrypt) i `TASKS` (typy jak wyżej, pole `src` — rok i numer zadania w arkuszu źródłowym, `area` —
+  `P` powszechna / `L` Polska). W pliku wynikowym dane leżą między znacznikami `// <dane>` i `// </dane>`,
+  więc po zmianie szablonu wystarczy przebudować istniejące pliki tym samym skryptem. Konwencje szablonu:
+  numeracja „Zadanie #n”, 5 zadań na stronę, prawda/fałsz jako lista rozwijana, każda luka w `gaptext`
+  jako osobne pytanie jednokrotnego wyboru, zegar od otwarcia strony z automatycznym zakończeniem po
+  `czas_min`, zakończenie dozwolone z pustymi polami (0 p.). Po zakończeniu strona wyników odwzorowuje
+  stronę wyników iTesty (tabela: treść pytania, wynik w %, wynik w punktach, „Ocena punktowa”); poprawne
+  odpowiedzi są w osobnym widoku „Przejrzyj odpowiedzi”. Logo i nazwy „iTesty” celowo nie użyto.
+  Przed oddaniem sprawdź w Chrome headless, że przy komplecie poprawnych odpowiedzi wynik to 100/100.
+- `output/test_przykladowy_interaktywny.html` (dane: `tools/przyklad_testu_interaktywnego.js`) to cały arkusz
+  rejonowy 2025/2026 bez zmian (wszystkie zadania I–XVII), z odpowiedziami z oficjalnego klucza, sprawdzonymi
+  merytorycznie i porównanymi z kluczem pole po polu. Arkusz 2025/2026 jest więc w całości zużyty — kolejne
+  warianty `R<n>` nie powinny brać z niego zadań.
 
 ## 13. Narzędzia pomocnicze
 
