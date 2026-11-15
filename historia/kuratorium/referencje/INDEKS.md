@@ -12,7 +12,7 @@ Pozostałe trzy zestawy mają **inny status** — zob. niżej.
 
 | Ścieżka | Opis |
 | --- | --- |
-| `arkusze/` | Oryginalne PDF-y kujawsko-pomorskie (26 plików, 13 kompletnych par arkusz + klucz) |
+| `arkusze/` | Oryginalne PDF-y kujawsko-pomorskie (28 plików, 14 kompletnych par arkusz + klucz); para rejonowa 2025/2026 pobrana 2026-11-15 z `https://kuratorium.bydgoszcz.pl/2026-02-27-etap_rejonowy_arkusze_klucze_2025_2026_12958/` |
 | `arkusze/mazowieckie/` | Oryginalne PDF-y mazowieckie, etap szkolny 2019/2020–2025/2026 (14 plików, 7 par) |
 | `arkusze/pomorskie/` | Oryginalne PDF-y pomorskie (Gdańsk), etap szkolny 2018/2019–2025/2026 (16 plików, 8 par) |
 | `arkusze/zachodniopomorskie/` | Oryginalne PDF-y zachodniopomorskie (Szczecin), etap szkolny 2018/2019–2025/2026 (16 plików, 8 par; brak historii dla SP w paczce 2017/2018) |
@@ -114,6 +114,7 @@ ikonograficznych, kartograficznych i statystycznych.
 | 2024/2025 | szkolny | 19 | 100 | 60 min |
 | 2024/2025 | rejonowy | 15 | 100 | 60 min |
 | 2025/2026 | szkolny | 18 | 100 | 60 min |
+| 2025/2026 | rejonowy | 17 | 100 | 60 min |
 
 Wnioski kalibracyjne dla etapu szkolnego:
 
@@ -133,6 +134,10 @@ Materiały kuratoryjne zawierają błędy — poniższe wykryto porównując ark
 | --- | --- |
 | 2019/2020, szkolny | zadanie XVIII: 7 p. w arkuszu, 6 p. w kluczu (klucz sumuje się do 99) |
 | 2025/2026, szkolny | zadanie IV: 9 p. w arkuszu, 8 p. w kluczu (klucz sumuje się do 99) |
+
+Klucz rejonowy 2025/2026 ma odpowiedzi w warstwie tekstowej (nie tylko kolorem), punktacja 17 zadań
+sumuje się do 100 i zgadza z arkuszem. Ten sam arkusz był udostępniony uczniom na platformie iTesty
+(`bydgoszcz.itesty.edu.pl`) — wzorzec wyglądu testów interaktywnych.
 
 W kluczu 2024/2025 warstwa tekstowa PDF jest pofragmentowana i automatyczne parowanie numerów
 z punktacją jest niewiarygodne. Ten plik należy sprawdzać wzrokowo w PDF, nie w `tekst/`.
