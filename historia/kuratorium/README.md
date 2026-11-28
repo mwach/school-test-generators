@@ -39,6 +39,21 @@ i `output/test_szkolny_wariant_G.pdf`, a do nich `output/klucz_odpowiedzi_warian
 | R1 | `test_rejonowy_wariant_R1.pdf`, `klucz_odpowiedzi_rejonowy_wariant_R1.pdf` | pierwszy arkusz etapu rejonowego (działy I–XXI, do powstania styczniowego); 17 zadań, 100 p., 60 minut; **wszystkie zadania przeniesione wprost z oficjalnych arkuszy rejonowych kuratorium bydgoskiego** 2022/2023 (7), 2023/2024 (7) i 2024/2025 (3) — decyzja zamawiającego z 2026-11-10; klucz zgodny z oficjalnymi kluczami; ilustracje i mapy wycięte z PDF-ów źródłowych (`assets/rejonowy_R1_*.jpg`); kolejności odpowiedzi nie tasowano, więc `tools/sprawdz_losowosc_klucza.py` zgłasza uwagi do zadań VII, XIV i XVII — świadomie pozostawione |
 | R1 (interaktywny) | `test_rejonowy_wariant_R1_interaktywny.html` | interaktywna wersja arkusza R1 — te same 17 zadań i punktacja co w PDF (46 powszechna / 54 Polska), ten sam silnik co R2: jedna samodzielna strona HTML z automatycznym wynikiem; zadania XIII i XVI jako pola wielokrotnego wyboru (po dwie odpowiedzi) |
 | R2 (interaktywny) | `test_rejonowy_wariant_R2_interaktywny.html` | pierwszy test **interaktywny**: jedna samodzielna strona HTML (CSS, JS i ilustracje osadzone w pliku, działa offline), wygląd jak na platformie iTesty (patrz niżej), uczeń zaznacza pola wyboru / listy rozwijane, a przycisk „Zakończ konkurs” pokazuje łączny wynik, wynik każdego zadania i poprawne odpowiedzi; 18 zadań, 100 p. (47 powszechna / 53 Polska), zegar 60 minut; zadania ze **wszystkich pięciu** arkuszy rejonowych 2018/2019–2024/2025, bez powtórek z R1; zadania otwarte ze starszych arkuszy mają formę wyboru z listy; na życzenie zamawiającego dostawą jest tu HTML, nie PDF (klucz jest wbudowany w stronę) |
+| 2018/2019 (interaktywny) | `test_rejonowy_2018_2019_interaktywny.html` | **oryginalny arkusz 1:1** (zob. niżej „Arkusze archiwalne 1:1”): 17 zadań, 100 p. (50 / 50), 90 minut jak w oryginale; zadania otwarte i krzyżówki zamienione na wybór z listy (dystraktory dopisane); pytania zadań V i XV z karty odpowiedzi odtworzone z klucza |
+| 2019/2020 (interaktywny) | `test_rejonowy_2019_2020_interaktywny.html` | oryginalny arkusz 1:1: 19 zadań, 100 p. (50 / 50), 90 minut; zadania otwarte zamienione na wybór; pytania zadań VI, VIII, XII, XIII, XIV, XVI z karty odpowiedzi (niedostępnej) odtworzone z klucza; w XVI.4–5 odstępstwo od klucza (najstarsza formacja to husaria, 1503 r., a nie piechota wybraniecka) — opisane w komentarzu |
+| 2022/2023 (interaktywny) | `test_rejonowy_2022_2023_interaktywny.html` | oryginalny arkusz 1:1: 20 zadań, 100 p. (50 / 50), 60 minut |
+| 2023/2024 (interaktywny) | `test_rejonowy_2023_2024_interaktywny.html` | oryginalny arkusz 1:1: 19 zadań, 100 p. (45 / 55), 60 minut; zad. I ma w poleceniu „pięć zdań”, a w oryginale są cztery (4 p.) — pozostawione |
+| 2024/2025 (interaktywny) | `test_rejonowy_2024_2025_interaktywny.html` | oryginalny arkusz 1:1: 15 zadań, 100 p. (43 / 57), 60 minut |
+
+**Arkusze archiwalne 1:1** (decyzja zamawiającego, 2026-11-28): kolejne testy interaktywne to wierne kopie
+całych arkuszy rejonowych z poprzednich lat — bez mieszania zadań z różnych arkuszy (jak w R1/R2). Każdy arkusz:
+wszystkie zadania w oryginalnej kolejności, treść, kolejność odpowiedzi i punktacja bez zmian, odpowiedzi
+z oficjalnego klucza (sprawdzone merytorycznie; ewentualne odstępstwa i poprawki literówek opisane w komentarzu
+zadania). Dane leżą w `tools/dane_interaktywne/rejonowy_<rok>.js`, ilustracje w `assets/rejonowy_<rr><rr>_*.jpg`.
+W arkuszach 2018/2019 i 2019/2020 odpowiedzi wpisywało się do karty odpowiedzi, której nie opublikowano, i której
+szablon nie obsługuje — tam elementy otwarte zamieniono na wybór (poprawna opcja = odpowiedź z klucza), a brakujące
+pytania z karty odtworzono z klucza. Komplet: 2018/2019, 2019/2020, 2022/2023, 2023/2024, 2024/2025 oraz
+2025/2026 (`test_przykladowy_interaktywny.html`). Arkusza `gim` 2017/2018 (gimnazjum) nie przenoszono.
 
 **Wygląd testów interaktywnych** (decyzja zamawiającego, 2026-11-15) odwzorowuje platformę iTesty
 (`bydgoszcz.itesty.edu.pl`), na której uczniowie piszą konkurs: fioletowy nagłówek, panel boczny z numerami

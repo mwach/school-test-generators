@@ -1064,6 +1064,23 @@ etapu szkolnego nadal powstają według dotychczasowych reguł. Zasady dla waria
   rejonowy 2025/2026 bez zmian (wszystkie zadania I–XVII), z odpowiedziami z oficjalnego klucza, sprawdzonymi
   merytorycznie i porównanymi z kluczem pole po polu. Arkusz 2025/2026 jest więc w całości zużyty — kolejne
   warianty `R<n>` nie powinny brać z niego zadań.
+- **Testy interaktywne jako kopie całych arkuszy 1:1** (decyzja zamawiającego, 2026-11-28: „generated tests should
+  be 1:1 copies of real tests from the past, no mixing/combinations”). Nowe testy interaktywne nie łączą zadań
+  z różnych arkuszy; każdy odtwarza jeden arkusz rejonowy w całości, tak jak `test_przykladowy_interaktywny.html`.
+  Gotowe: `output/test_rejonowy_{2018_2019,2019_2020,2022_2023,2023_2024,2024_2025}_interaktywny.html`, dane
+  w `tools/dane_interaktywne/rejonowy_<rok>.js`, budowane tym samym skryptem. Zasady:
+  - wszystkie zadania, oryginalna kolejność, treść, kolejność odpowiedzi i punktacja; `META.czas_min` jak w oryginale
+    (90 minut dla 2018/2019 i 2019/2020);
+  - liczba punktów pól = punktacja zadania (multi z `pick` liczy 1 p. za każde trafione pole);
+  - zadania otwarte (karta odpowiedzi w 2018/2019 i 2019/2020) zamienia się na wybór; poprawna opcja to odpowiedź
+    z klucza, dystraktory to prawdziwe, jednoznacznie błędne hasła; karty odpowiedzi nie opublikowano, więc
+    pytania, które były tylko na niej, odtworzono z klucza i zaznaczono to w `META.opis` i komentarzu zadania;
+  - błąd merytoryczny w kluczu: w teście poprawna odpowiedź, w komentarzu wersja klucza i źródło
+    (np. 2019/2020 zad. XVI — husaria starsza od piechoty wybranieckiej);
+  - arkusz `gim` 2017/2018 pominięto (gimnazjum).
+  Przed oddaniem: wynik 100/100 przy komplecie poprawnych odpowiedzi (`tools/sprawdz_test_interaktywny.sh <plik.html>` —
+  wstrzykuje odpowiedzi z `TASKS`, wywołuje `finish()` w Chrome headless i wypisuje wynik oraz błędy punktacji)
+  oraz zrzut ekranu.
 
 ## 13. Narzędzia pomocnicze
 
