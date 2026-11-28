@@ -261,16 +261,11 @@ const TASKS = [
     parts: [
       ...["A", "B", "C"].map((l, i) => ({ t: "select", q: "Formacja przedstawiona na ilustracji " + l + ":",
         opts: ["dragonia", "husaria", "kosynierzy", "piechota wybraniecka", "pancerni"], a: [1, 3, 2][i] })),
-      { t: "select", q: "Najwcześniej utworzono wojska przedstawione na ilustracji:", opts: ["A", "B", "C"], a: 0 },
+      { t: "select", q: "Najwcześniej utworzono wojska przedstawione na ilustracji:", opts: ["A", "B", "C"], a: 1 },
       { t: "select", q: "Pierwsze oddziały (chorągwie) tej formacji powołano w czasach króla:",
-        opts: ["Stefana Batorego", "Aleksandra Jagiellończyka", "Zygmunta III Wazy", "Stanisława Augusta Poniatowskiego"], a: 1 }
+        opts: ["Stefana Batorego", "Aleksandra Jagiellończyka", "Zygmunta III Wazy", "Stanisława Augusta Poniatowskiego"], a: 0 }
     ],
-    note: "Klucz: A – husaria, B – piechota wybraniecka, C – kosynierzy; „Najwcześniej utworzono wojska przedstawione na ilustracji B. " +
-      "Powstało ono w czasach króla Stefana Batorego”. <b>Poprawka klucza:</b> piechotę wybraniecką utworzył Stefan Batory w 1578 r., " +
-      "ale husaria jest starsza – najstarszy zapis o zaciągu husarzy pochodzi z 1500 r., a sejm 1503 r. (za Aleksandra " +
-      "Jagiellończyka) powołał pierwsze chorągwie husarskie; za Batorego husaria przekształcała się dopiero w ciężką jazdę. " +
-      "Kosynierzy – 1794 r. Dlatego tu poprawne są A i Aleksander Jagiellończyk (opcji „Jan I Olbracht” celowo nie podano, " +
-      "bo zapis z 1500 r. przypada na jego panowanie). Źródło: https://pl.wikipedia.org/wiki/Husaria" },
+    note: "Odpowiedzi zgodne z oficjalnym kluczem: A – husaria, B – piechota wybraniecka, C – kosynierzy; „Najwcześniej utworzono wojska przedstawione na ilustracji B. Powstało ono w czasach króla Stefana Batorego” (piechota wybraniecka – 1578 r.; kosynierzy – 1794 r.). Uwaga: pierwsze chorągwie husarskie powstały już na początku XVI w. (sejm 1503 r.), ale jako ciężka jazda husaria ukształtowała się dopiero za Stefana Batorego – tak należy rozumieć odpowiedź klucza. Źródło: https://pl.wikipedia.org/wiki/Husaria " },
 
   { id: "XVII", src: SRC + "XVII", pts: 7, area: "L",
     lead: "Uzupełnij diagram. Wybierz wydarzenia tak, aby razem z rozbiorami Polski tworzyły ciąg chronologiczny.",

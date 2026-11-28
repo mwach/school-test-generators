@@ -1075,8 +1075,9 @@ etapu szkolnego nadal powstają według dotychczasowych reguł. Zasady dla waria
   - zadania otwarte (karta odpowiedzi w 2018/2019 i 2019/2020) zamienia się na wybór; poprawna opcja to odpowiedź
     z klucza, dystraktory to prawdziwe, jednoznacznie błędne hasła; karty odpowiedzi nie opublikowano, więc
     pytania, które były tylko na niej, odtworzono z klucza i zaznaczono to w `META.opis` i komentarzu zadania;
-  - błąd merytoryczny w kluczu: w teście poprawna odpowiedź, w komentarzu wersja klucza i źródło
-    (np. 2019/2020 zad. XVI — husaria starsza od piechoty wybranieckiej);
+  - wątpliwa odpowiedź w kluczu: w teście zostaje odpowiedź z klucza, a zastrzeżenie i źródło idą do komentarza
+    zadania (decyzja zamawiającego z 2026-11-28 dla 2019/2020 zad. XVI — „follow the key”: najwcześniej
+    utworzona formacja to wg klucza piechota wybraniecka za Batorego, choć pierwsze chorągwie husarskie są z 1503 r.);
   - arkusz `gim` 2017/2018 pominięto (gimnazjum) — decyzja zamawiającego z 2026-11-28: nie przenosić go.
   Przed oddaniem: wynik 100/100 przy komplecie poprawnych odpowiedzi (`tools/sprawdz_test_interaktywny.sh <plik.html>` —
   wstrzykuje odpowiedzi z `TASKS`, wywołuje `finish()` w Chrome headless i wypisuje wynik oraz błędy punktacji)
