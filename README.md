@@ -19,6 +19,7 @@ historia/kuratorium/   arkusze treningowe do Wojewódzkiego Konkursu Przedmiotow
 matematyka/trojkaty/   arkusze zadań z geometrii trójkątów
 matematyka/trojkaty2/  twierdzenie Pitagorasa: trójkąty, romb, kwadrat
 chemia/wodorotlenki/   sprawdziany z chemii (klasa 8): wodorotlenki
+chemia/kwasy/          praca klasowa z chemii (klasa 8): kwasy - czysta kopia ze skanu
 fizyka/drgania/        testy z fizyki: drgania (3 rozdziały, baza pytań + generator)
 AGENTS.md              konwencje wspólne całemu repozytorium (dla ludzi i agentów)
 ```
@@ -66,6 +67,12 @@ kontroler punktacji i losowości klucza (`tools/sprawdz_zestaw.py`).
 
 Zacznij od [`chemia/wodorotlenki/WYMAGANIA.md`](chemia/wodorotlenki/WYMAGANIA.md) — zakres,
 bank związków, rozstrzygnięte konwencje, historia zestawów.
+
+### `chemia/kwasy/`
+
+Czysta kopia pracy klasowej „Kwasy” (klasa 8, grupy A i B) odtworzona ze zdjęć wypełnionego
+arkusza - bez odpowiedzi i poprawek, plus klucz ze źródłami. Szczegóły:
+[`chemia/kwasy/WYMAGANIA.md`](chemia/kwasy/WYMAGANIA.md).
 
 ### `fizyka/drgania/`
 
