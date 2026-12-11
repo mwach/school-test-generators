@@ -15,3 +15,6 @@ fizyka/**/IMG_*.jpeg
 
 # Zdjęcia/skany oryginałów (prawa autorskie, dane uczniów) — tylko lokalnie
 chemia/**/skany/
+
+# Zdjęcia wypełnionych prac (dane ucznia) — tylko lokalnie
+fizyka/**/skany/

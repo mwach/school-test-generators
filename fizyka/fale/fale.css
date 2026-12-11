@@ -1,0 +1,29 @@
+@page { size: A4; margin: 16mm 18mm 16mm 18mm; }
+body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.35; color: #000; margin: 0; }
+h1 { text-align: center; font-size: 17pt; margin: 0 0 10px; }
+h1 .kl { margin-right: 28px; }
+.dane { margin: 6px 0 4px; }
+.skala { font-size: 8.5pt; line-height: 1.2; margin-bottom: 10px; }
+.skala b { font-size: 9pt; }
+.uwaga { font-weight: bold; text-decoration: underline; margin: 10px 0 8px; }
+.zad { margin: 0 0 6px; break-inside: avoid; }
+.zad .tresc { margin: 6px 0 3px; }
+.pod { margin: 1px 0 1px 22px; }
+.opcje { margin: 0 0 6px 22px; }
+.opcje div { margin: 0; }
+.pf { width: 100%; border-collapse: collapse; margin: 2px 0 4px; }
+.pf td { padding: 3px 4px; vertical-align: top; }
+.pf td.lit { width: 18px; }
+.pf td.odp { width: 60px; text-align: right; white-space: nowrap; }
+.miejsce { height: 200px; }
+.miejsce.duze { height: 215px; }
+.linia { border-bottom: 1px dashed #000; height: 24px; margin: 0 0 0 22px; }
+.przerwa { break-before: page; }
+/* klucz */
+table.klucz { width: 100%; border-collapse: collapse; font-size: 11pt; margin-top: 6px; }
+table.klucz th, table.klucz td { border: 1px solid #777; padding: 4px 6px; vertical-align: top; text-align: left; }
+table.klucz td.nr, table.klucz th.nr { width: 34px; text-align: center; }
+table.klucz td.pkt, table.klucz th.pkt { width: 58px; text-align: center; }
+.zrodla { font-size: 9.5pt; margin-top: 14px; }
+.zrodla li { margin: 1px 0; }
+.suma { margin-top: 8px; font-weight: bold; }

@@ -21,6 +21,7 @@ matematyka/trojkaty2/  twierdzenie Pitagorasa: trójkąty, romb, kwadrat
 chemia/wodorotlenki/   sprawdziany z chemii (klasa 8): wodorotlenki
 chemia/kwasy/          praca klasowa z chemii (klasa 8): kwasy - czysta kopia ze skanu
 fizyka/drgania/        testy z fizyki: drgania (3 rozdziały, baza pytań + generator)
+fizyka/fale/           praca klasowa z fizyki (klasa 8): fale mechaniczne i dźwięk - warianty
 AGENTS.md              konwencje wspólne całemu repozytorium (dla ludzi i agentów)
 ```
 
@@ -81,6 +82,12 @@ odpowiedzi. Baza pytań `baza_pytan.json` powstała na podstawie skanów podręc
 `tools/generuj_test.py` losuje zadania, zmienia dane liczbowe i kontroluje losowość klucza.
 
 Zacznij od [`fizyka/drgania/WYMAGANIA.md`](fizyka/drgania/WYMAGANIA.md).
+
+### `fizyka/fale/`
+
+Kolejne warianty pracy klasowej „Fale” (klasa 8: fale mechaniczne, dźwięk) wzorowane na arkuszu
+nauczyciela - nowe dane liczbowe i przeformułowane zadania teoretyczne, osobny klucz ze źródłami.
+Szczegóły: [`fizyka/fale/WYMAGANIA.md`](fizyka/fale/WYMAGANIA.md).
 
 ## Wspólny pipeline generowania PDF
 

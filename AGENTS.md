@@ -14,6 +14,7 @@ matematyka/trojkaty2/  twierdzenie Pitagorasa (klasa 8)
 chemia/wodorotlenki/   sprawdziany z chemii, klasa 8 — wodorotlenki
 chemia/kwasy/          praca klasowa z chemii, klasa 8 — kwasy (kopia ze skanu)
 fizyka/drgania/        testy z fizyki — drgania (baza pytań + generator tools/generuj_test.py)
+fizyka/fale/           praca klasowa z fizyki, klasa 8 — fale (warianty arkusza nauczyciela)
 ```
 
 - Każdy temat = osobny podkatalog pod `historia/`, `matematyka/`, `chemia/` albo `fizyka/` (albo pod kolejnym
