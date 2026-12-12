@@ -40,9 +40,8 @@ i [`../../matematyka/trojkaty2/WYMAGANIA.md`](../../matematyka/trojkaty2/WYMAGAN
   `praca_klasowa/praca_klasowa_drgania_oryginal_{arkusz,klucz}.{html,pdf}`, generowana przez
   `tools/generuj_prace_klasowa.py` (styl `praca_klasowa/praca_klasowa.css`). Rozbicie punktów w zad. 7
   w kluczu jest propozycją – oryginał go nie podaje.
-- Wcześniejszy wariant ze zmienionymi liczbami (z kluczem) jest w PDF-ie
-  `../fale/import/Fizyka_kl8_drgania_i_fale_wariant1.pdf` (część „drgania”) – patrz
-  [`../fale/WYMAGANIA.md`](../fale/WYMAGANIA.md).
+- Wariant ze zmienionymi liczbami z 2026-12-10 (PDF w dawnym `../fale/import/`, część „drgania”)
+  usunięto 2026-12-12 na prośbę zamawiającego – jest w historii gita.
 
 ## Seria 3 (2026-10-11): wykresy (A, T, f) i sprężyna
 

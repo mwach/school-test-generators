@@ -15,13 +15,10 @@ praca klasowa).
     (ostatnia obrócona do pionu),
   - `fizyka/drgania/skany/` – praca z drgań: `praca_klasowa_drgania_s1_zad1-5`, `…_s2_zad6-8`
     (opis w [`../drgania/WYMAGANIA.md`](../drgania/WYMAGANIA.md)).
-- `import/` – materiał z sesji 2026-12-10 (wtedy jeszcze bez zdjęcia 1. strony pracy z fal):
-  - `Fizyka_kl8_drgania_i_fale_oryginal.pdf` – przepisany oryginał: drgania zad. 1–8 + fale zad. 4–9,
-  - `Fizyka_kl8_drgania_i_fale_wariant1.pdf` – **wariant 1**: drgania ze zmienionymi liczbami +
-    fale zad. 4–9 przenumerowane na 1–6 (18 pkt) + klucz obu części. Źródła HTML tego wariantu nie
-    zachowały się – jest tylko PDF.
+- Materiał z sesji 2026-12-10 (dawny katalog `import/`: przepisany oryginał bez zad. 1–3 fal i wariant 1)
+  usunięto 2026-12-12 – zastępuje go czysta kopia `praca_klasowa_fale_oryginal_*`; pliki są w historii gita.
 - 2026-12-11 doszło zdjęcie 1. strony pracy z fal (zad. 1 P/F 6 pkt, zad. 2 wybór jednokrotny
-  3 × 1 pkt, zad. 3 uzupełnianie 3 × 1 pkt) – od wariantu 2 praca ma **pełny układ oryginału**.
+  3 × 1 pkt, zad. 3 uzupełnianie 3 × 1 pkt) – od tego dnia warianty mają **pełny układ oryginału**.
 
 ## Ustalenia (obowiązują kolejne warianty)
 
@@ -49,18 +46,21 @@ praca klasowa).
   odpowiedzi + proponowane rozbicie punktów (oryginał go nie podaje).
 - Na prośbę zamawiającego warianty 6 i 7 mają **tę samą treść co oryginał** – zmieniają się tylko liczby
   (zad. 4–8 oraz liczby w zdaniach P/F A i E) i kolejność (zdania P/F, opcje w quizie). Buduje je funkcja
-  `z_oryginalu()` w `warianty.py`; klucz liczony z danych. Warianty 2–5 to wcześniejsza konwencja
+  `z_oryginalu()` w `warianty.py`; klucz liczony z danych. Warianty 4–5 to wcześniejsza konwencja
   (zadania przeformułowane).
 - W oryginale wynik zad. 6b nie jest „równy” (1500 / 680 ≈ 2,2 m) – takie warianty mają `przyblizone=True`
   i klucz podaje wynik ≈ do 2 cyfr znaczących.
 
 ## Historia wariantów
 
+Warianty 1–3 usunięto 2026-12-12 (prośba zamawiającego: „usuń warianty z poprzednich dni”); wiersze
+zostają, żeby nowe warianty nie powtarzały ich liczb. Pliki są w historii gita.
+
 | Wariant | Data | Dane | Klucz zamknięty |
 |---|---|---|---|
-| 1 | 2026-12-10 | (tylko zad. 4–9 oryginału) λ = 1,2 m, f = 3 Hz; 90 drgań/30 s, 8 s; 500 Hz; 18 m/s, 6 Hz; v ×3 | – |
-| 2 | 2026-12-11 | λ = 1,5 m, f = 4 Hz; 150 drgań/30 s, 12 s; 400 Hz; 24 m/s, 3 Hz; v ×½ | P/F `PFPPFF`, quiz b, d, a |
-| 3 | 2026-12-11 | λ = 2,5 m, f = 2 Hz; 96 drgań/24 s, 9 s; 200 Hz; 30 m/s, 5 Hz, λ₂ = λ₁/3; v ×4; zad. 9: szyna kolejowa, struna gitary | P/F `PFFPPF`, quiz c, a, b |
+| 1 | 2026-12-10 | **usunięty 2026-12-12** – (tylko zad. 4–9 oryginału) λ = 1,2 m, f = 3 Hz; 90 drgań/30 s, 8 s; 500 Hz; 18 m/s, 6 Hz; v ×3 | – |
+| 2 | 2026-12-11 | **usunięty 2026-12-12** – λ = 1,5 m, f = 4 Hz; 150 drgań/30 s, 12 s; 400 Hz; 24 m/s, 3 Hz; v ×½ | P/F `PFPPFF`, quiz b, d, a |
+| 3 | 2026-12-11 | **usunięty 2026-12-12** – λ = 2,5 m, f = 2 Hz; 96 drgań/24 s, 9 s; 200 Hz; 30 m/s, 5 Hz, λ₂ = λ₁/3; v ×4; zad. 9: szyna kolejowa, struna gitary | P/F `PFFPPF`, quiz c, a, b |
 | 4 | 2026-12-12 | λ = 0,9 m, f = 10 Hz; 108 drgań/18 s, 7 s; 250 Hz; 36 m/s, 4 Hz, λ₂ = λ₁/2; v ×⅓; zad. 9: ruch cząsteczek powietrza, gwizdek a bęben | P/F `FPPFPP`, quiz c, a, d |
 | 5 | 2026-12-12 | λ = 0,4 m, f = 20 Hz; 175 drgań/25 s, 8 s; 1000 Hz; 40 m/s, 8 Hz, λ₂ = λ₁/4; v ×5; zad. 9: wybuch w kosmosie, pociąg blisko/daleko | P/F `PFPPFP`, quiz a, c, a |
 | oryginał | 2026-12-12 | czysta kopia pracy nauczyciela (treść 1:1 ze zdjęć, bez odpowiedzi ucznia): λ = 0,8 m, f = 5 Hz; 80/20 s, 5 s; 680 Hz (woda ≈ 2,2 m); 12 m/s, 4 Hz; v ×2 | P/F `FFPFPP`, quiz c, b, b |
@@ -72,9 +72,8 @@ praca klasowa).
 ```
 fale.css                               styl arkusza i klucza
 praca_klasowa_fale_N_arkusz|klucz      wariant N (.html źródło, .pdf dostawa); N = oryginal dla kopii
-tools/warianty.py                      dane wariantów: 0 = oryginał, 2–5, 6–7 (treść oryginału)
+tools/warianty.py                      dane wariantów: 0 = oryginał, 4–5, 6–7 (treść oryginału)
 tools/generuj_prace.py                 kontrola punktów i klucza, HTML
-import/                                materiał z 2026-12-10 (oryginał, wariant 1) – tylko PDF
 skany/                                 zdjęcia oryginału – tylko lokalnie (.gitignore)
 ```
 
