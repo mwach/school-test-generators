@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Praca klasowa – fale (fizyka, klasa 8): wariant 2.
+"""Praca klasowa – fale (fizyka, klasa 8): generator wariantów (dane w warianty.py).
 
 Generuje arkusz i klucz (HTML) w fizyka/fale/, liczy wyniki z danych (nie ręcznie)
 i sprawdza punktację oraz losowość klucza przed renderowaniem PDF.
-Uruchom z korzenia repo:  python3 fizyka/fale/tools/generuj_prace.py
+Uruchom z korzenia repo:  python3 fizyka/fale/tools/generuj_prace.py [N ...]  (bez N: najnowszy)
 """
 from fractions import Fraction as F
 from pathlib import Path
 import sys
 
 KAT = Path(__file__).resolve().parent.parent
-WARIANT = 2
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from warianty import WARIANTY  # noqa: E402
+
+KROTNIE = {2: "dwukrotnie", 3: "trzykrotnie", 4: "czterokrotnie", 5: "pięciokrotnie"}
+WARIANT = None
 
 
 def liczba(x):
@@ -20,77 +24,40 @@ def liczba(x):
     return s.replace(".", ",")
 
 
-# ---------- dane obliczeniowe (zadania 4–7) ----------
-z4 = dict(lam=F(3, 2), f=4)
-z4["v"] = z4["lam"] * z4["f"]
-z4["T"] = F(1, z4["f"])
+def zaladuj(n):
+    """Ustawia dane wariantu n jako zmienne modułu i liczy wyniki z danych."""
+    global WARIANT, z4, z5, z6, z7, Z8, PF, QUIZ, LUKI, Z9, ZRODLA, MIEJSCE, NAZWA
+    d = WARIANTY[n]
+    WARIANT = n
+    z4 = dict(d["z4"]); z4["v"] = z4["lam"] * z4["f"]; z4["T"] = F(1, z4["f"])
+    z5 = dict(d["z5"]); z5["f"] = F(z5["n"], z5["t"]); z5["n2"] = z5["f"] * z5["t2"]
+    z6 = dict(v1=340, v2=1500, **d["z6"]); z6["l1"] = F(z6["v1"], z6["f"]); z6["l2"] = F(z6["v2"], z6["f"])
+    z7 = dict(d["z7"]); z7["l1"] = F(z7["v"], z7["f1"]); z7["l2"] = z7["l1"] / z7["k"]
+    z7["f2"] = z7["v"] / z7["l2"]
+    Z8, PF, QUIZ, LUKI, Z9 = d["Z8"], d["PF"], d["QUIZ"], d["LUKI"], d["Z9"]
+    ZRODLA = ZRODLA_WSPOLNE + [z for z in d["ZRODLA"] if z not in ZRODLA_WSPOLNE]
+    MIEJSCE = d.get("z4_miejsce", "jeziora")
+    NAZWA = "oryginał" if n == 0 else f"wariant {n}"
+    if d.get("przyblizone"):  # wynik zaokrąglany do 2 cyfr znaczących (jak w oryginale), bez kontroli dokładności
+        return
+    for nazwa, wart in [("z4.v", z4["v"]), ("z4.T", z4["T"]), ("z5.f", z5["f"]), ("z5.n2", z5["n2"]),
+                        ("z6.l1", z6["l1"]), ("z6.l2", z6["l2"]), ("z7.l1", z7["l1"]),
+                        ("z7.l2", z7["l2"]), ("z7.f2", z7["f2"])]:
+        # wyniki dokładne (bez zaokrągleń) – dla klasy 8 bez sporu o cyfry znaczące
+        if (wart * 100).denominator != 1:
+            sys.exit(f"BŁĄD (wariant {n}): wynik {nazwa} = {float(wart)} nie jest dokładny do 0,01")
 
-z5 = dict(n=150, t=30, t2=12)
-z5["f"] = F(z5["n"], z5["t"])
-z5["n2"] = z5["f"] * z5["t2"]
-
-z6 = dict(v1=340, f=400, v2=1500)
-z6["l1"] = F(z6["v1"], z6["f"])
-z6["l2"] = F(z6["v2"], z6["f"])
-
-z7 = dict(v=24, f1=3, k=2)
-z7["l1"] = F(z7["v"], z7["f1"])
-z7["l2"] = z7["l1"] / z7["k"]
-z7["f2"] = z7["v"] / z7["l2"]
-
-for nazwa, wart in [("z4.v", z4["v"]), ("z4.T", z4["T"]), ("z5.f", z5["f"]), ("z5.n2", z5["n2"]),
-                    ("z6.l1", z6["l1"]), ("z6.l2", z6["l2"]), ("z7.l1", z7["l1"]),
-                    ("z7.l2", z7["l2"]), ("z7.f2", z7["f2"])]:
-    # wyniki dokładne (bez zaokrągleń) – dla klasy 8 bez sporu o cyfry znaczące
-    if (wart * 100).denominator != 1:
-        sys.exit(f"BŁĄD: wynik {nazwa} = {float(wart)} nie jest dokładny do 0,01")
-
-# ---------- zadanie 1: P/F ----------
-PF = [
-    ("Jeżeli częstotliwość fali zmaleje dwukrotnie, a jej prędkość się nie zmieni, to długość fali "
-     "wzrośnie dwukrotnie.", "P", "λ = v / f – przy stałej prędkości mniejsza częstotliwość daje dłuższą falę."),
-    ("Korek unoszący się na wodzie, do którego dotarła fala, przemieszcza się razem z nią w stronę brzegu.",
-     "F", "Cząsteczki ośrodka (i korek) drgają wokół swoich położeń; fala przenosi energię, nie materię."),
-    ("Okres fali to czas, w którym fala przebywa odległość równą jednej długości fali.",
-     "P", "W czasie jednego okresu fala przesuwa się o λ (v = λ / T)."),
-    ("Dźwięk o większej częstotliwości odbieramy jako wyższy.",
-     "P", "Wysokość dźwięku zależy od częstotliwości drgań."),
-    ("Jeżeli okres drgań wynosi 0,5 s, to częstotliwość tych drgań jest równa 0,5 Hz.",
-     "F", "f = 1 / T = 1 / 0,5 s = 2 Hz."),
-    ("Dźwięk nie może rozchodzić się w ciałach stałych.",
-     "F", "Dźwięk rozchodzi się w gazach, cieczach i ciałach stałych (np. w stali szybciej niż w powietrzu)."),
-]
-
-# ---------- zadanie 2: wybór jednokrotny ----------
-QUIZ = [
-    ("Największe wychylenie cząsteczki ośrodka z położenia równowagi podczas rozchodzenia się fali nazywamy:",
-     ["długością fali", "amplitudą", "okresem", "częstotliwością"], "b"),
-    ("Głośność dźwięku zależy przede wszystkim od:",
-     ["częstotliwości drgań", "prędkości dźwięku", "długości fali", "amplitudy drgań"], "d"),
-    ("Dźwięk odbity od przeszkody, który słyszymy jako powtórzenie dźwięku wysłanego, to:",
-     ["echo", "rezonans", "amplituda", "okres"], "a"),
-]
-
-# ---------- zadanie 3: uzupełnianie ----------
-LUKI = [
-    ("Odległość między dwoma sąsiednimi grzbietami fali to", ".", "długość fali"),
-    ("Dźwięki o częstotliwości większej niż 20 000 Hz nazywamy", ".", "ultradźwiękami"),
-    ("Fala, w której cząsteczki ośrodka drgają równolegle do kierunku rozchodzenia się fali, to fala",
-     ".", "podłużna (dźwięk w powietrzu jest falą podłużną)"),
-]
 
 PUNKTY = {1: 6, 2: 3, 3: 3, 4: 3, 5: 3, 6: 4, 7: 4, 8: 2, 9: 2}
 SKALA = [("0–11", "0% – 36%", "niedostateczny"), ("12–14", "37% – 49%", "dopuszczający"),
          ("15–20", "50% – 69%", "dostateczny"), ("21–25", "70% – 84%", "dobry"),
          ("26–29", "85% – 99%", "bardzo dobry"), ("30", "100%", "celujący")]
 
-ZRODLA = [
+ZRODLA_WSPOLNE = [
     ("Fala mechaniczna", "https://pl.wikipedia.org/wiki/Fala_mechaniczna"),
     ("Długość fali", "https://pl.wikipedia.org/wiki/D%C5%82ugo%C5%9B%C4%87_fali"),
     ("Dźwięk", "https://pl.wikipedia.org/wiki/D%C5%BAwi%C4%99k"),
     ("Prędkość dźwięku", "https://pl.wikipedia.org/wiki/Pr%C4%99dko%C5%9B%C4%87_d%C5%BAwi%C4%99ku"),
-    ("Ultradźwięki", "https://pl.wikipedia.org/wiki/Ultrad%C5%BAwi%C4%99ki"),
-    ("Echo (akustyka)", "https://pl.wikipedia.org/wiki/Echo_(akustyka)"),
     ("Amplituda", "https://pl.wikipedia.org/wiki/Amplituda"),
 ]
 
@@ -129,7 +96,7 @@ def naglowek(tytul):
 
 
 def arkusz():
-    h = [naglowek(f"Praca klasowa – fale (wariant {WARIANT})")]
+    h = [naglowek(f"Praca klasowa – fale ({NAZWA})")]
     h.append('<h1><span class="kl">Klasa 8</span> Praca klasowa – fale</h1>')
     h.append('<div class="dane">Imię i nazwisko ........................................ Klasa ........ '
              'Data ..................</div>')
@@ -161,7 +128,7 @@ def arkusz():
     # zad 4–7
     h.append('<div class="przerwa"></div>')
     h.append('<div class="uwaga">UWAGA! W zadaniach 4–7 zapisz dane, wzór, podstawienie i wynik z jednostką.</div>')
-    h.append(f'<div class="zad"><div class="tresc"><b>Zadanie 4 ({PUNKTY[4]} pkt)</b> Na powierzchni jeziora '
+    h.append(f'<div class="zad"><div class="tresc"><b>Zadanie 4 ({PUNKTY[4]} pkt)</b> Na powierzchni {MIEJSCE} '
              f'rozchodzi się fala o długości {liczba(z4["lam"])} m i częstotliwości {z4["f"]} Hz.</div>'
              '<div class="pod">a) Oblicz prędkość rozchodzenia się fali. (2 pkt)</div>'
              '<div class="pod">b) Oblicz okres tej fali. (1 pkt)</div><div class="miejsce"></div></div>')
@@ -178,31 +145,35 @@ def arkusz():
     h.append('<div class="przerwa"></div>')
     h.append(f'<div class="zad"><div class="tresc"><b>Zadanie 7 ({PUNKTY[7]} pkt)</b> Dwie fale mechaniczne '
              f'rozchodzą się w tym samym ośrodku z prędkością {z7["v"]} m/s. Częstotliwość pierwszej fali wynosi '
-             f'{z7["f1"]} Hz, a długość drugiej fali jest dwukrotnie mniejsza od długości pierwszej.</div>'
+             f'{z7["f1"]} Hz, a długość drugiej fali jest {KROTNIE[z7["k"]]} mniejsza od długości pierwszej.</div>'
              '<div class="pod">a) Oblicz długość pierwszej fali. (2 pkt)</div>'
              '<div class="pod">b) Oblicz częstotliwość drugiej fali. (2 pkt)</div><div class="miejsce"></div></div>')
 
     # zad 8–9
     linie = lambda n: "".join('<div class="linia"></div>' for _ in range(n))
     h.append(f'<div class="zad"><div class="tresc"><b>Zadanie 8 ({PUNKTY[8]} pkt)</b> Fala mechaniczna przechodzi '
-             'z jednego ośrodka do drugiego. W drugim ośrodku prędkość rozchodzenia się fali jest dwukrotnie '
-             '<b>mniejsza</b> niż w pierwszym.</div>'
+             'z jednego ośrodka do drugiego. W drugim ośrodku prędkość rozchodzenia się fali jest '
+             f'{KROTNIE[Z8["k"]]} <b>{Z8["kier"]}</b> niż w pierwszym.</div>'
              '<div class="pod">a) Wyjaśnij, co stanie się z długością fali po przejściu do drugiego ośrodka. (1 pkt)</div>'
              + linie(2) +
              '<div class="pod" style="margin-top:8px">b) Czy częstotliwość fali ulegnie zmianie? Uzasadnij odpowiedź. (1 pkt)</div>'
              + linie(2) + "</div>")
     h.append(f'<div class="zad" style="margin-top:14px"><div class="tresc"><b>Zadanie 9 ({PUNKTY[9]} pkt)</b> '
              'Odpowiedz na pytania dotyczące dźwięku.</div>'
-             '<div class="pod">a) Wybuch na Słońcu można zaobserwować przez teleskop, ale nie da się go usłyszeć '
-             'na Ziemi. Wyjaśnij dlaczego. (1 pkt)</div>' + linie(2) +
-             '<div class="pod" style="margin-top:8px">b) Wyjaśnij, dlaczego podczas burzy najpierw widzimy '
-             'błyskawicę, a dopiero po chwili słyszymy grzmot. (1 pkt)</div>' + linie(3) + "</div>")
+             + "".join(f'<div class="pod"{" style=\"margin-top:8px\"" if i else ""}>{l}) {pyt}&nbsp;(1&nbsp;pkt)</div>'
+                       + linie(n) for i, (l, (pyt, n, _)) in enumerate(zip("ab", Z9))) + "</div>")
     h.append("</body></html>\n")
     return "\n".join(h)
 
 
 def klucz(wzor, litery):
-    w = lambda x: liczba(x)
+    def w(x):
+        if (x * 100).denominator == 1:
+            return liczba(x)
+        from decimal import Decimal, ROUND_HALF_UP
+        d = Decimal(x.numerator) / Decimal(x.denominator)
+        q = Decimal(1).scaleb(d.adjusted() - 1)  # 2 cyfry znaczące
+        return "≈ " + liczba(d.quantize(q, rounding=ROUND_HALF_UP))
     wiersze = [
         (1, "A " + PF[0][1] + ", B " + PF[1][1] + ", C " + PF[2][1] + ", D " + PF[3][1] + ", E " + PF[4][1]
          + ", F " + PF[5][1] + "<br><small>" + "<br>".join(f"{l}. {u}" for l, (_, _, u) in zip("ABCDEF", PF))
@@ -220,19 +191,15 @@ def klucz(wzor, litery):
             f"b) λ = {z6['v2']} m/s / {z6['f']} Hz = <b>{w(z6['l2'])} m</b> "
             "(w każdej części: 1 pkt wzór i podstawienie, 1 pkt wynik z jednostką)", "2 + 2"),
         (7, f"a) λ₁ = v / f₁ = {z7['v']} m/s / {z7['f1']} Hz = <b>{w(z7['l1'])} m</b><br>"
-            f"b) λ₂ = λ₁ / 2 = {w(z7['l2'])} m (1 pkt); f₂ = v / λ₂ = {z7['v']} m/s / {w(z7['l2'])} m = "
+            f"b) λ₂ = λ₁ / {z7['k']} = {w(z7['l2'])} m (1 pkt); f₂ = v / λ₂ = {z7['v']} m/s / {w(z7['l2'])} m = "
             f"<b>{w(z7['f2'])} Hz</b> (1 pkt)", "2 + 2"),
-        (8, "a) Długość fali zmaleje dwukrotnie (λ = v / f, częstotliwość się nie zmienia, a prędkość maleje "
-            "dwukrotnie).<br>b) Nie – częstotliwość fali zależy tylko od źródła drgań, a nie od ośrodka "
+        (8, "a) " + Z8["odp_a"] + "<br>b) Nie – częstotliwość fali zależy tylko od źródła drgań, a nie od ośrodka "
             "(sama odpowiedź „nie” bez uzasadnienia – 0 pkt).", "1 + 1"),
-        (9, "a) Dźwięk jest falą mechaniczną i do rozchodzenia się potrzebuje ośrodka; między Słońcem a Ziemią "
-            "jest próżnia (praktycznie brak materii), przez którą dźwięk nie przejdzie – światło (fala "
-            "elektromagnetyczna) przechodzi przez próżnię.<br>b) Światło rozchodzi się znacznie szybciej "
-            "(ok. 300 000 km/s) niż dźwięk w powietrzu (ok. 340 m/s), więc błysk dociera do nas wcześniej.",
-         "1 + 1"),
+        (9, "a) " + Z9[0][2] + "<br>b) " + Z9[1][2], "1 + 1"),
     ]
-    h = [naglowek(f"Praca klasowa – fale (wariant {WARIANT}) – klucz")]
+    h = [naglowek(f"Praca klasowa – fale ({NAZWA}) – klucz")]
     h.append("<h1>Klucz odpowiedzi – Praca klasowa – fale</h1>")
+    h.append(f'<div class="dane">({NAZWA})</div>')
     h.append('<table class="klucz"><tr><th class="nr">Zad.</th><th>Odpowiedź</th><th class="pkt">Pkt</th></tr>')
     for nr, odp, pkt in wiersze:
         if eval(pkt.replace("×", "*")) != PUNKTY[nr]:
@@ -244,12 +211,19 @@ def klucz(wzor, litery):
     h.append('<div class="zrodla"><b>Źródła (weryfikacja faktów):</b><ul>' +
              "".join(f'<li>{n}: <a href="{u}">{u}</a></li>' for n, u in ZRODLA) + "</ul></div>")
     h.append("</body></html>\n")
-    return "\n".join(h)
+    return "\n".join(h).replace("= <b>≈ ", "≈ <b>")
 
 
 def main():
+    numery = [int(a) for a in sys.argv[1:]] or [max(WARIANTY)]  # 0 = oryginał
+    for n in numery:
+        zaladuj(n)
+        generuj()
+
+
+def generuj():
     wzor, litery = kontrola()
-    baza = f"praca_klasowa_fale_{WARIANT}"
+    baza = "praca_klasowa_fale_oryginal" if WARIANT == 0 else f"praca_klasowa_fale_{WARIANT}"
     (KAT / f"{baza}_arkusz.html").write_text(arkusz(), encoding="utf-8")
     (KAT / f"{baza}_klucz.html").write_text(klucz(wzor, litery), encoding="utf-8")
     print(f"OK: {baza}_arkusz.html, {baza}_klucz.html | P/F {wzor} | quiz {''.join(litery)} | "

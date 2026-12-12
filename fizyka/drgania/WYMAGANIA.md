@@ -29,6 +29,21 @@ i [`../../matematyka/trojkaty2/WYMAGANIA.md`](../../matematyka/trojkaty2/WYMAGAN
 - Prośba: **podobne zadania ze zmienionymi danymi liczbowymi** — typ i forma jak na skanach,
   liczby i treść przeformułowane. Nie kopiuj danych liczbowych ze skanów 1:1.
 
+## Praca klasowa nauczyciela – drgania (zdjęcia, 2026-12-12)
+
+- W `skany/` (tylko lokalnie, `fizyka/**/skany/` w `.gitignore` – dane ucznia, oceny) leżą 2 zdjęcia
+  wypełnionej „Pracy klasowej – drgania (poprawa/II termin)” z 03.11.2026: `praca_klasowa_drgania_s1_zad1-5`,
+  `praca_klasowa_drgania_s2_zad6-8` (8 zadań, 26 pkt; wykres x(t) z A = 4 cm, T = 2 s).
+- To inny materiał niż podręcznik, z którego powstała baza pytań – **nie jest wpięty do generatora testów**.
+- **Czysta kopia oryginału** (treść 1:1, bez odpowiedzi ucznia; poprawione tylko literówki „Wyjaśnij co” →
+  „Wyjaśnij, co” i „wynosi5Hz” → „wynosi 5 Hz”; wykres x(t) narysowany od nowa jako SVG, A = 4 cm, T = 2 s):
+  `praca_klasowa/praca_klasowa_drgania_oryginal_{arkusz,klucz}.{html,pdf}`, generowana przez
+  `tools/generuj_prace_klasowa.py` (styl `praca_klasowa/praca_klasowa.css`). Rozbicie punktów w zad. 7
+  w kluczu jest propozycją – oryginał go nie podaje.
+- Wcześniejszy wariant ze zmienionymi liczbami (z kluczem) jest w PDF-ie
+  `../fale/import/Fizyka_kl8_drgania_i_fale_wariant1.pdf` (część „drgania”) – patrz
+  [`../fale/WYMAGANIA.md`](../fale/WYMAGANIA.md).
+
 ## Seria 3 (2026-10-11): wykresy (A, T, f) i sprężyna
 
 - Na prośbę zamawiającego („więcej zadań na wykres z częstotliwością/amplitudą oraz sprężynę”) dopisane zadania
@@ -122,6 +137,7 @@ i [`../../matematyka/trojkaty2/WYMAGANIA.md`](../../matematyka/trojkaty2/WYMAGAN
 
 ```
 IMG_2395–2398.jpeg, IMG_2402–2405.jpeg   skany podręcznika (wzorzec formy; tylko lokalnie, w .gitignore)
+skany/                             zdjęcia pracy klasowej nauczyciela – drgania (tylko lokalnie, w .gitignore)
 WYMAGANIA.md                       ta notatka
 drgania.css                        wspólny styl arkuszy i kart odpowiedzi
 baza_pytan.json                    baza zadań (tworzona przy 1. uruchomieniu)
@@ -132,6 +148,8 @@ tools/baza_seria3.py               zadania autorskie: wykresy (A, T, f) i sprę�
 tools/baza_seria4.py               kolejne zadania autorskie: wykresy i sprężyna (seria 4)
 tools/baza_seria5.py               kolejne zadania autorskie: wykresy i sprężyna (seria 5)
 tools/generuj_test.py              generator: wybór zadań, dane, HTML, kontrola klucza, PDF
+tools/generuj_prace_klasowa.py     czysta kopia pracy klasowej nauczyciela (oryginał) + klucz
+praca_klasowa/                     ta praca: arkusz i klucz (.html/.pdf) + styl
 testy/test_drgania_N_arkusz.html/.pdf
 testy/test_drgania_N_karta_odpowiedzi.html/.pdf
 ```
