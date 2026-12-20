@@ -57,3 +57,13 @@ table.acids.key th { font-size: 11pt; }
 a { color: #000; }
 .key-item .darr { font-size: 13pt; }
 .key-item li { line-height: 1.6; }
+
+/* test_ref: klucz powtarza polecenia z arkusza */
+header + .task { margin-top: 4mm; }
+.key-ref .kq { font-size: 11.5pt; margin-bottom: 1mm; }
+.key-ref .key-item { margin-bottom: 4.5mm; padding-bottom: 2mm; border-bottom: 1px dotted #999; }
+.key-ref .eqs { margin-top: 1mm; }
+.key-ref table.pf { font-size: 11.5pt; margin-top: 0; }
+.key-ref table.pf td { padding: .6mm 1mm; }
+.key-ref .key-item:has(table.acids) { break-inside: auto; }
+.key-ref table.acids tr { break-inside: avoid; }

@@ -50,6 +50,11 @@ praca klasowa).
   (zadania przeformułowane).
 - W oryginale wynik zad. 6b nie jest „równy” (1500 / 680 ≈ 2,2 m) – takie warianty mają `przyblizone=True`
   i klucz podaje wynik ≈ do 2 cyfr znaczących.
+- Wariant 8 (prośba 2026-12-12): **zdania P/F 1:1 z oryginału, zmieniona tylko kolejność**; zad. 2, 3, 9
+  jak w oryginale (quiz – inna kolejność opcji); zad. 4–7 **zmodyfikowane: inne liczby i inna niewiadoma**
+  (np. długość/częstotliwość zamiast prędkości, czas zamiast częstotliwości). Takie zadania wariant opisuje
+  w kluczu `OBL` (treść, podpunkty z punktami, wiersz klucza) – funkcja `_obl_wariant8()` liczy wyniki
+  `Fraction` i sprawdza, że są dokładne do 0,01; generator pilnuje sumy punktów podpunktów.
 
 ## Historia wariantów
 
@@ -66,13 +71,23 @@ zostają, żeby nowe warianty nie powtarzały ich liczb. Pliki są w historii gi
 | oryginał | 2026-12-12 | czysta kopia pracy nauczyciela (treść 1:1 ze zdjęć, bez odpowiedzi ucznia): λ = 0,8 m, f = 5 Hz; 80/20 s, 5 s; 680 Hz (woda ≈ 2,2 m); 12 m/s, 4 Hz; v ×2 | P/F `FFPFPP`, quiz c, b, b |
 | 6 | 2026-12-12 | **treść oryginału**, inne liczby: 0,6 m · 4 Hz; 72/12 s, 4 s; 100 Hz; 15 m/s, 5 Hz; v ×3; P/F A „trzykrotnie”, E T = 0,5 s | P/F `FPFPPF`, quiz a, c, b |
 | 7 | 2026-12-12 | **treść oryginału**, inne liczby: 1,6 m · 5 Hz; 135/27 s, 9 s; 850 Hz (woda ≈ 1,8 m); 20 m/s, 2 Hz; v ×4; P/F A „czterokrotnie”, E T = 0,1 s | P/F `PFFPFP`, quiz d, a, d |
+| 8 | 2026-12-12 | P/F 1:1 z oryginału (inna kolejność); obliczenia z inną niewiadomą: v = 2,4 m/s, T = 0,5 s → f, λ; 5 Hz → czas 75 drgań, drgania w minucie; λ = 0,85 m w powietrzu → f, λ w wodzie; λ₁ = 2,5 m, f₁ = 8 Hz, f₂ = 5 · f₁ → v, λ₂; v ×⅓ (zad. 8) | P/F `PFPFFP`, quiz b, d, a |
+| 9 | 2026-12-13 | **treść oryginału (te same niewiadome), inne liczby**: 2,5 m · 4 Hz; 96/16 s, 7 s; 500 Hz (0,68 m; 3 m); 24 m/s, 3 Hz, k = 4; v ×5; P/F A „czterokrotnie”, E T = 0,2 s; zdania P/F w nowej kolejności | P/F `FPPFPF`, quiz c, a, d |
+| 10 | 2026-12-13 | **treść oryginału (te same niewiadome), inne liczby**: 3 m · 2 Hz; 63/9 s, 4 s; 400 Hz (0,85 m; 3,75 m); 30 m/s, 5 Hz, k = 3; v ×4; P/F A „trzykrotnie”, E T = 0,05 s; nowa kolejność zdań P/F | P/F `PPFFPF`, quiz b, a, c |
+| 11 | 2026-12-13 | **nowe liczby i inne niewiadome**, teoria przeformułowana: v = 18 m/s, f = 4 Hz → λ, T; T = 0,4 s → f, drgania w 2 min (min → s); T = 0,008 s → λ w powietrzu i wodzie; λ₁ = 3 m, f₁ = 6 Hz, λ₂ = 2 m → v, f₂; v ×½ (zad. 8) | P/F `PFPPFF`, quiz d, b, c |
+
+**Wariant 10 (prośba 2026-12-13):** zadania teoretyczne (1, 2, 3, 9) mają ten sam sens, ale **inne słowa** niż oryginał (nowe sformułowania zdań P/F, pytań, luk i poleceń), żeby uczeń nie wykuł ich na pamięć. Kolejne warianty rób tak samo (nadpisanie `PF`, `QUIZ`, `LUKI`, `Z9` po `z_oryginalu`).
+
+## Karta wzorów dla ucznia
+
+Każdy wariant z obliczeniami liczonymi z danych dostaje też `praca_klasowa_fale_N_karta.html/.pdf` (generator): wzory z jednostkami w nawiasach `[ ]`, przypomnienia o jednostkach (1 Hz = 1/s, minuty → sekundy, liczba drgań bez jednostki) i odpowiedzi bez punktacji – do przejrzenia po rozwiązaniu. W obliczeniach klucza zawsze piszemy jednostki przy każdej wartości (np. `63 drgań / 9 s`, `6 m / 3`). Wariant 8 (zad. 4–7 własne) nie ma jeszcze karty z własnym zestawem wzorów, ale klucz też ją zasila.
 
 ## Pliki
 
 ```
 fale.css                               styl arkusza i klucza
 praca_klasowa_fale_N_arkusz|klucz      wariant N (.html źródło, .pdf dostawa); N = oryginal dla kopii
-tools/warianty.py                      dane wariantów: 0 = oryginał, 4–5, 6–7 (treść oryginału)
+tools/warianty.py                      dane wariantów: 0 = oryginał, 4–5, 6–7 (treść oryginału), 8 (P/F oryginału, nowe obliczenia)
 tools/generuj_prace.py                 kontrola punktów i klucza, HTML
 skany/                                 zdjęcia oryginału – tylko lokalnie (.gitignore)
 ```

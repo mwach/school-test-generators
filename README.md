@@ -20,6 +20,7 @@ matematyka/trojkaty/   arkusze zadań z geometrii trójkątów
 matematyka/trojkaty2/  twierdzenie Pitagorasa: trójkąty, romb, kwadrat
 chemia/wodorotlenki/   sprawdziany z chemii (klasa 8): wodorotlenki
 chemia/kwasy/          praca klasowa z chemii (klasa 8): kwasy - czysta kopia ze skanu
+chemia/sole/           kartkówka z chemii (klasa 8): sole - czysta kopia ze skanu
 fizyka/drgania/        testy z fizyki: drgania (3 rozdziały, baza pytań + generator)
 fizyka/fale/           praca klasowa z fizyki (klasa 8): fale mechaniczne i dźwięk - warianty
 AGENTS.md              konwencje wspólne całemu repozytorium (dla ludzi i agentów)
@@ -74,6 +75,12 @@ bank związków, rozstrzygnięte konwencje, historia zestawów.
 Czysta kopia pracy klasowej „Kwasy” (klasa 8, grupy A i B) odtworzona ze zdjęć wypełnionego
 arkusza - bez odpowiedzi i poprawek, plus klucz ze źródłami. Szczegóły:
 [`chemia/kwasy/WYMAGANIA.md`](chemia/kwasy/WYMAGANIA.md).
+
+### `chemia/sole/`
+
+Czysta kopia kartkówki „Sole” (klasa 8, grupa B) odtworzona ze zdjęcia wypełnionej kartki -
+bez odpowiedzi i poprawek, plus klucz ze źródłami. Szczegóły:
+[`chemia/sole/WYMAGANIA.md`](chemia/sole/WYMAGANIA.md).
 
 ### `fizyka/drgania/`
 

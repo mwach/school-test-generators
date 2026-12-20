@@ -13,6 +13,7 @@ matematyka/trojkaty/   geometria trójkątów (klasy 7–8)
 matematyka/trojkaty2/  twierdzenie Pitagorasa (klasa 8)
 chemia/wodorotlenki/   sprawdziany z chemii, klasa 8 — wodorotlenki
 chemia/kwasy/          praca klasowa z chemii, klasa 8 — kwasy (kopia ze skanu)
+chemia/sole/           kartkówka z chemii, klasa 8 — sole (kopia ze skanu)
 fizyka/drgania/        testy z fizyki — drgania (baza pytań + generator tools/generuj_test.py)
 fizyka/fale/           praca klasowa z fizyki, klasa 8 — fale (warianty arkusza nauczyciela)
 ```

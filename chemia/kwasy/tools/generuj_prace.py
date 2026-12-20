@@ -7,6 +7,7 @@ ucznia i poprawek nauczyciela. Uruchom z katalogu głównego repo:
     python3 chemia/kwasy/tools/generuj_prace.py
 
 Wynik: chemia/kwasy/praca_klasowa_kwasy_grupa_A.html, ..._grupa_B.html, ..._klucz.html
+(wspólny) oraz osobne klucze ..._klucz_grupa_A.html, ..._klucz_grupa_B.html
 (PDF robi się potem przez Chrome headless, patrz WYMAGANIA.md).
 """
 from pathlib import Path
@@ -290,20 +291,30 @@ ZRODLA = [
 ]
 
 
-def key() -> str:
+def key(groups: str = "AB") -> str:
+    """Klucz dla podanych grup: "AB" = wspólny, "A"/"B" = osobny klucz jednej grupy
+    (żeby przy sprawdzaniu nie pomylić odpowiedzi grupy A z grupą B)."""
     src = "".join(f'<li>{n}: <a href="{u}">{u}</a></li>' for n, u in ZRODLA)
-    body = ('<header><h1>Praca klasowa – KWASY · klucz odpowiedzi</h1></header>'
-            '<p class="who">Klucz do czystej kopii pracy klasowej (grupy A i B). Punktacja zadań – jak w '
-            'oryginale; rozbicie punktów w zadaniach otwartych – propozycja.</p>'
-            '<div class="key-group" data-grupa="A"><h2>Grupa A (25 pkt)</h2>' + "".join(KEY_A) + "</div>"
-            '<div class="key-group page-break" data-grupa="B"><h2>Grupa B</h2>' + "".join(KEY_B) + "</div>"
-            f'<div class="sources"><h2>Źródła</h2><ul>{src}</ul></div>')
-    return page("Praca klasowa – KWASY, klucz", body)
+    parts = {"A": ("Grupa A (25 pkt)", KEY_A), "B": ("Grupa B", KEY_B)}
+    one = len(groups) == 1
+    opis = f"grupa {groups}" if one else "grupy A i B"
+    body = (f'<header><h1>Praca klasowa – KWASY · klucz odpowiedzi</h1>'
+            + (f'<span class="gr">gr. {groups}</span>' if one else "") + '</header>'
+            f'<p class="who">Klucz do czystej kopii pracy klasowej ({opis}). Punktacja zadań – jak w '
+            'oryginale; rozbicie punktów w zadaniach otwartych – propozycja.</p>')
+    for i, grp in enumerate(groups):
+        h, items = parts[grp]
+        cls = "key-group page-break" if i else "key-group"
+        body += f'<div class="{cls}" data-grupa="{grp}"><h2>{h}</h2>' + "".join(items) + "</div>"
+    body += f'<div class="sources"><h2>Źródła</h2><ul>{src}</ul></div>'
+    tytul = f"Praca klasowa – KWASY, klucz gr. {groups}" if one else "Praca klasowa – KWASY, klucz"
+    return page(tytul, body)
 
 
 def main():
     for g in "AB":
         (OUT / f"{PREFIX}_grupa_{g}.html").write_text(sheet(g), encoding="utf-8")
+        (OUT / f"{PREFIX}_klucz_grupa_{g}.html").write_text(key(g), encoding="utf-8")
     (OUT / f"{PREFIX}_klucz.html").write_text(key(), encoding="utf-8")
     # kontrola: suma punktów grupy A zgodna ze skalą ocen (25 pkt)
     a = sum(int(x) for x in re.findall(r'class="task[^"]*" data-zad="\d+" data-pkt="(\d+)"', sheet("A")))

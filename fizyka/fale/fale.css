@@ -27,3 +27,7 @@ table.klucz td.pkt, table.klucz th.pkt { width: 58px; text-align: center; }
 .zrodla { font-size: 9.5pt; margin-top: 14px; }
 .zrodla li { margin: 1px 0; }
 .suma { margin-top: 8px; font-weight: bold; }
+/* karta wzorów */
+h2 { font-size: 13pt; margin: 14px 0 4px; }
+ul.porady { font-size: 11pt; margin: 8px 0 0; padding-left: 20px; }
+ul.porady li { margin: 3px 0; }
